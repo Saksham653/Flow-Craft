@@ -4,6 +4,8 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+
+export const dynamic = "force-dynamic";
 import { groqComplete, GroqRateLimitError, GROQ_MODELS } from "@/lib/groq";
 import { buildPrompt, getTemplate, getPersona } from "@/lib/pipeline";
 import { prisma } from "@/lib/prisma";
