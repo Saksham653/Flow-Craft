@@ -1,0 +1,207 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap');
+
+/* ── CSS Variables ─────────────────────────────────────────────────────── */
+:root {
+  /* RGB triplets for Tailwind opacity support */
+  --color-bg:       6 8 15;
+  --color-bg2:      13 18 32;
+  --color-bg3:      20 28 46;
+  --color-border:   30 45 71;
+  --color-amber:    245 166 35;
+  --color-indigo:   91 99 232;
+  --color-emerald:  16 185 129;
+  --color-rose:     244 63 94;
+  --color-text:     226 232 240;
+  --color-text2:    126 148 176;
+  --color-text3:    61 80 104;
+
+  /* Named hex values for direct CSS usage */
+  --bg:       #06080f;
+  --bg2:      #0d1220;
+  --bg3:      #141c2e;
+  --border:   #1e2d47;
+  --amber:    #f5a623;
+  --amber-dim:#c47d0e;
+  --indigo:   #5b63e8;
+  --emerald:  #10b981;
+  --rose:     #f43f5e;
+  --text:     #e2e8f0;
+  --text2:    #7e94b0;
+  --text3:    #3d5068;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(245,166,35,0.25); color: var(--amber); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3f5c; }
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(245,166,35,0.5); }
+  70%  { box-shadow: 0 0 0 10px rgba(245,166,35,0); }
+  100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes connectorFill {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+.fade-up { animation: fadeUp 0.5s ease both; }
+
+/* ── Typography ─────────────────────────────────────────────────────────── */
+.font-display { font-family: 'Playfair Display', serif; }
+.font-mono    { font-family: 'IBM Plex Mono', monospace; }
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--amber) 0%, #ff8c42 50%, var(--amber) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Components ─────────────────────────────────────────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center gap-2 font-semibold cursor-pointer transition-all;
+  background: var(--amber);
+  color: #0a0800;
+  border: none;
+}
+.btn-primary:hover { background: #fbb836; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(245,166,35,0.35); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 font-medium cursor-pointer transition-all;
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--amber); color: var(--amber); background: rgba(245,166,35,0.06); }
+.btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover { border-color: rgba(245,166,35,0.3); }
+.card.selected {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px var(--amber), 0 8px 32px rgba(245,166,35,0.15);
+}
+
+.noise-bg { position: relative; }
+.noise-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; border-radius: inherit; z-index: 0;
+}
+.noise-bg > * { position: relative; z-index: 1; }
+
+.stage-node {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+  transition: all 0.3s; flex-shrink: 0;
+  border: 2px solid var(--border);
+  background: var(--bg3); color: var(--text3);
+}
+.stage-node.active {
+  border-color: var(--amber); background: rgba(245,166,35,0.12); color: var(--amber);
+  animation: pulse-ring 2s infinite;
+}
+.stage-node.done {
+  border-color: #10b981; background: rgba(16,185,129,0.12); color: #10b981;
+}
+
+.connector {
+  flex: 1; height: 2px; background: var(--border);
+  position: relative; overflow: hidden;
+}
+.connector.done::after {
+  content: ''; position: absolute; inset: 0;
+  background: #10b981; animation: connectorFill 0.4s ease both;
+}
+.connector.active::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #10b981, var(--amber));
+  width: 50%; animation: connectorFill 1s ease both;
+}
+
+.persona-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 50px;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.2s; font-size: 13px; font-weight: 500;
+  background: transparent; color: var(--text2);
+}
+.persona-chip:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+.persona-chip.selected { background: rgba(245,166,35,0.08); }
+
+.output-box {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px; line-height: 1.85;
+  color: #c9daf0; white-space: pre-wrap; word-break: break-word;
+}
+
+/* ── Prose overrides for ReactMarkdown ──────────────────────────────────── */
+.prose { color: #c9daf0; }
+.prose h1, .prose h2, .prose h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text); margin-top: 1.5em; margin-bottom: 0.5em;
+}
+.prose h1 { font-size: 1.5rem; }
+.prose h2 { font-size: 1.25rem; }
+.prose h3 { font-size: 1.1rem; }
+.prose strong { color: var(--amber); font-weight: 600; }
+.prose code {
+  background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.2);
+  color: var(--amber); padding: 1px 5px; border-radius: 4px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.9em;
+}
+.prose pre {
+  background: var(--bg3) !important; border: 1px solid var(--border);
+  border-radius: 8px; padding: 1rem;
+}
+.prose pre code { background: none; border: none; padding: 0; color: #c9daf0; }
+.prose a { color: var(--amber); text-decoration-color: rgba(245,166,35,0.4); }
+.prose ul li::marker { color: var(--amber); }
+.prose blockquote {
+  border-left-color: var(--amber); color: var(--text2);
+  background: rgba(245,166,35,0.04); padding: 0.5rem 1rem;
+}
+.prose hr { border-color: var(--border); }
+.prose table { width: 100%; }
+.prose th { background: var(--bg3); color: var(--text); padding: 8px 12px; }
+.prose td { padding: 8px 12px; border-color: var(--border); }
+
