@@ -160,7 +160,11 @@ export async function POST(req: Request) {
 
     console.error("[PIPELINE_RUN]", error);
     return NextResponse.json(
-      { error: "Internal server error. Please try again." },
+      {
+        error: "Internal server error. Please try again.",
+        details: error.message || String(error),
+        stack: process.env.NODE_ENV === "development" ? error.stack : undefined
+      },
       { status: 500 }
     );
   }
