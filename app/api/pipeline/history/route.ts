@@ -4,6 +4,8 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+
+export const dynamic = "force-dynamic";
 import { getOrCreateUser } from "@/lib/credits";
 
 export async function GET(req: Request) {
