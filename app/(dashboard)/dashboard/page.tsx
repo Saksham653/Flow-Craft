@@ -139,8 +139,8 @@ export default function DashboardPage() {
                 <button
                   key={p.id}
                   onClick={() => setPersona(p)}
-                  className={`persona-chip shadow-sm ${persona.id === p.id ? "selected ring-1" : "hover:bg-bg3"}`}
-                  style={persona.id === p.id ? { color: p.color, borderColor: p.color, backgroundColor: `${p.color}15`, ringColor: p.color } : {}}
+                  className={`persona-chip shadow-sm ${persona.id === p.id ? "selected" : "hover:bg-bg3"}`}
+                  style={persona.id === p.id ? { color: p.color, borderColor: p.color, backgroundColor: `${p.color}15`, boxShadow: `0 0 0 1px ${p.color}` } : {}}
                 >
                   <span className="text-xl drop-shadow-md">{p.emoji}</span>
                   <div className="text-left">
