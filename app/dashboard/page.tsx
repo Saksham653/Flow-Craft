@@ -143,9 +143,8 @@ export default function DashboardPage() {
                   style={persona.id === p.id ? { color: p.color, borderColor: p.color, backgroundColor: `${p.color}15`, boxShadow: `0 0 0 1px ${p.color}` } : {}}
                 >
                   <span className="text-xl drop-shadow-md">{p.emoji}</span>
-                  <div className="text-left">
-                    <div className="font-semibold text-[14px] leading-tight">{p.name}</div>
-                    <div className="text-[12px] opacity-75 font-medium">{p.role}</div>
+                  <div className="text-left font-semibold text-[14px] leading-tight">
+                    {p.name}
                   </div>
                 </button>
               ))}

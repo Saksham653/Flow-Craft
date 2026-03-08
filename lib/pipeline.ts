@@ -35,8 +35,8 @@ export interface Template {
 export const PERSONAS: Persona[] = [
   {
     id: "marketer",
-    name: "Alex Chen",
-    role: "Growth Marketer",
+    name: "Marketer",
+    role: "Marketing Expert",
     style: "punchy, conversion-focused prose with bold claims backed by logic. Uses power words, creates urgency, speaks directly to pain points.",
     emoji: "🎯",
     color: "#f5a623",
@@ -44,8 +44,8 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "journalist",
-    name: "Morgan Reed",
-    role: "Investigative Journalist",
+    name: "Journalist",
+    role: "Journalistic Writer",
     style: "crisp, narrative-driven prose that builds tension, uses specific data, and delivers insight with journalistic objectivity.",
     emoji: "📰",
     color: "#5b63e8",
@@ -53,7 +53,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "techwriter",
-    name: "Sam Park",
+    name: "Technical",
     role: "Technical Writer",
     style: "clear, precise, developer-friendly prose. Respects reader intelligence, uses concrete examples, avoids hand-wavy explanations.",
     emoji: "⚙️",
@@ -62,8 +62,8 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "storyteller",
-    name: "River Walsh",
-    role: "Brand Storyteller",
+    name: "Creative",
+    role: "Creative Storyteller",
     style: "vivid, emotionally resonant prose. Builds scenes, uses sensory detail, creates character and stakes around products and ideas.",
     emoji: "✨",
     color: "#ec4899",
@@ -71,7 +71,7 @@ export const PERSONAS: Persona[] = [
   },
   {
     id: "executive",
-    name: "Jordan Cole",
+    name: "Executive",
     role: "Executive Advisor",
     style: "authoritative, concise, executive-level prose. No filler, no fluff. Every sentence earns its place. Speaks to strategy and outcomes.",
     emoji: "💼",
@@ -90,11 +90,11 @@ export const TEMPLATES: Template[] = [
     description: "From raw idea to polished, SEO-ready article",
     color: "#5b63e8",
     stages: [
-      { id: "blog-brief",   name: "Research Brief",  icon: "01", desc: "Define angles, audience & thesis" },
+      { id: "blog-brief", name: "Research Brief", icon: "01", desc: "Define angles, audience & thesis" },
       { id: "blog-outline", name: "Article Outline", icon: "02", desc: "Structure the narrative arc" },
-      { id: "blog-draft",   name: "Full Draft",       icon: "03", desc: "Write the complete article" },
-      { id: "blog-polish",  name: "Polished Final",   icon: "04", desc: "Refine every sentence" },
-      { id: "blog-meta",    name: "SEO & Social",     icon: "05", desc: "Title, meta & social captions" },
+      { id: "blog-draft", name: "Full Draft", icon: "03", desc: "Write the complete article" },
+      { id: "blog-polish", name: "Polished Final", icon: "04", desc: "Refine every sentence" },
+      { id: "blog-meta", name: "SEO & Social", icon: "05", desc: "Title, meta & social captions" },
     ],
   },
   {
@@ -104,11 +104,11 @@ export const TEMPLATES: Template[] = [
     description: "Full go-to-market content from one brief",
     color: "#f5a623",
     stages: [
-      { id: "product-value",    name: "Value Proposition", icon: "01", desc: "The core promise" },
-      { id: "product-features", name: "Feature Messaging",  icon: "02", desc: "Benefit-first copy" },
-      { id: "product-taglines", name: "Tagline Variants",   icon: "03", desc: "10 headline options" },
-      { id: "product-email",    name: "Launch Email",        icon: "04", desc: "Announcement copy" },
-      { id: "product-social",   name: "Social Campaign",     icon: "05", desc: "LinkedIn 5-post sequence" },
+      { id: "product-value", name: "Value Proposition", icon: "01", desc: "The core promise" },
+      { id: "product-features", name: "Feature Messaging", icon: "02", desc: "Benefit-first copy" },
+      { id: "product-taglines", name: "Tagline Variants", icon: "03", desc: "10 headline options" },
+      { id: "product-email", name: "Launch Email", icon: "04", desc: "Announcement copy" },
+      { id: "product-social", name: "Social Campaign", icon: "05", desc: "LinkedIn 5-post sequence" },
     ],
   },
   {
@@ -118,11 +118,11 @@ export const TEMPLATES: Template[] = [
     description: "From concept to complete developer docs",
     color: "#10b981",
     stages: [
-      { id: "tech-overview",    name: "Product Overview",  icon: "01", desc: "What it is & who it's for" },
-      { id: "tech-arch",        name: "Architecture Guide", icon: "02", desc: "System design & data flow" },
-      { id: "tech-quickstart",  name: "Quick Start",        icon: "03", desc: "Install, configure, run" },
-      { id: "tech-api",         name: "API Reference",      icon: "04", desc: "Endpoints & schema" },
-      { id: "tech-faq",         name: "FAQ & Troubleshoot", icon: "05", desc: "Common issues & answers" },
+      { id: "tech-overview", name: "Product Overview", icon: "01", desc: "What it is & who it's for" },
+      { id: "tech-arch", name: "Architecture Guide", icon: "02", desc: "System design & data flow" },
+      { id: "tech-quickstart", name: "Quick Start", icon: "03", desc: "Install, configure, run" },
+      { id: "tech-api", name: "API Reference", icon: "04", desc: "Endpoints & schema" },
+      { id: "tech-faq", name: "FAQ & Troubleshoot", icon: "05", desc: "Common issues & answers" },
     ],
   },
   {
@@ -133,10 +133,10 @@ export const TEMPLATES: Template[] = [
     color: "#ec4899",
     stages: [
       { id: "email-strategy", name: "Campaign Strategy", icon: "01", desc: "Goal, arc & sequence plan" },
-      { id: "email-subjects", name: "Subject Line Lab",   icon: "02", desc: "18 variants + analysis" },
-      { id: "email-email1",   name: "Email 1: Hook",      icon: "03", desc: "Welcome & intrigue" },
-      { id: "email-email2",   name: "Email 2: Value",     icon: "04", desc: "Trust-building content" },
-      { id: "email-email3",   name: "Email 3: Convert",   icon: "05", desc: "The offer email" },
+      { id: "email-subjects", name: "Subject Line Lab", icon: "02", desc: "18 variants + analysis" },
+      { id: "email-email1", name: "Email 1: Hook", icon: "03", desc: "Welcome & intrigue" },
+      { id: "email-email2", name: "Email 2: Value", icon: "04", desc: "Trust-building content" },
+      { id: "email-email3", name: "Email 3: Convert", icon: "05", desc: "The offer email" },
     ],
   },
 ];
@@ -149,7 +149,7 @@ export function buildPrompt(
   persona: Persona,
   previousOutput: string | null
 ): string {
-  const base = `You are ${persona.name}, a ${persona.role}. Your writing style: ${persona.style}\n\nOriginal topic/brief: "${input}"\n\n`;
+  const base = `You are an expert ${persona.name}. Your writing style is ${persona.style}\n\nOriginal topic/brief: "${input}"\n\n`;
   const prev = previousOutput
     ? `Previous stage output:\n---\n${previousOutput}\n---\n\n`
     : "";
