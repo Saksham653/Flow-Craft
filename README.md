@@ -3,6 +3,8 @@
 > Chain AI stages into intelligent content pipelines powered by **Groq** (free, blazing fast).
 > Each stage feeds its output to the next — producing compounding quality no single prompt achieves.
 
+**Live app:** [flow-craft-theta.vercel.app](https://flow-craft-theta.vercel.app/) (sign in to build a pipeline)
+
 ---
 
 ## ✨ Features
